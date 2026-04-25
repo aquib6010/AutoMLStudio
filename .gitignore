@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Experiments
+experiments/*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar

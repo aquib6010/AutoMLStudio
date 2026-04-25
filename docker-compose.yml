@@ -1,0 +1,49 @@
+# ============================================
+# AutoML Studio — Docker Compose
+# ============================================
+# Docker Compose makes it easy to run your app with one command:
+#   docker-compose up
+#
+# It reads this file and sets up everything automatically.
+# ============================================
+
+version: "3.9"
+
+services:
+  automl-studio:
+    # Build from the Dockerfile in the current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Container name (for easy reference)
+    container_name: automl-studio
+    
+    # Map port 8501 on your computer to port 8501 in the container
+    # So you can access the app at http://localhost:8501
+    ports:
+      - "8501:8501"
+    
+    # Mount volumes for persistent data
+    # This means your data survives container restarts
+    volumes:
+      - ./logs:/app/logs
+      - ./experiments:/app/experiments
+      - ./exported_models:/app/exported_models
+    
+    # Environment variables
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    
+    # Restart policy: always restart if the app crashes
+    restart: unless-stopped
+    
+    # Resource limits (optional, prevents runaway memory usage)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G

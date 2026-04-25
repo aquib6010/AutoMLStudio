@@ -1,0 +1,50 @@
+# ============================================
+# .dockerignore — Files to exclude from Docker image
+# ============================================
+# Like .gitignore but for Docker. These files won't be
+# copied into the container, keeping the image small.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs & exports (mounted as volumes instead)
+logs/
+experiments/
+exported_models/
+
+# Misc
+*.md
+LICENSE
+.env
